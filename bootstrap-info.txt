@@ -1,0 +1,30 @@
+Scaffold created at: /home/devops/projects/mcp-lab
+
+Next steps:
+1) Build & start containers:
+   cd /home/devops/projects/mcp-lab/monitoring
+   docker-compose up -d --build --remove-orphans
+   # OR
+   docker compose up -d --build --remove-orphans
+
+2) Check containers:
+   docker ps --filter "name=mcp-" -a
+
+3) View logs:
+   docker logs --tail 200 mcp-sample-app
+   docker logs --tail 200 mcp-prometheus
+   docker logs --tail 200 mcp-grafana
+   docker logs --tail 200 mcp-node-exporter
+
+Git / GitHub:
+- This script can optionally create a GitHub repo and push if 'gh' (GitHub CLI) is installed and authenticated.
+- If you prefer manual push, run:
+   cd /home/devops/projects/mcp-lab
+   git init
+   git config user.name "sachinsinsinwar"
+   git config user.email "sachinsinsinwar8@gmail.com"
+   git add .
+   git commit -m "Initial MCP lab scaffold"
+   git branch -M main
+   git remote add origin <your-remote-url>
+   git push -u origin main

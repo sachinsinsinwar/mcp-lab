@@ -1,0 +1,11 @@
+groups:
+  - name: sample-app.rules
+    rules:
+      - alert: SampleAppDown
+        expr: up{job="sample-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Sample app is down"
+          description: "The sample app target is not up on the scrape target."
